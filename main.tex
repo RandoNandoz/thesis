@@ -58,8 +58,20 @@ linkcolor=blue,
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 
 %================================================
+% ANONYMOUS SUBMISSION SWITCH
+% \anonymoustrue  -> blind version (no author, institution, acknowledgements, preface)
+% \anonymousfalse -> normal version
+\newif\ifanonymous
+\anonymoustrue
+%================================================
+
+%================================================
 % THESE COMMANDS ARE REQUIRED
+\ifanonymous
+\def \theAuthor {Anonymous Author}
+\else
 \def \theAuthor {Randy Zhu}
+\fi
 \def \theTitle {An Empirical Evaluation of State-Based Unit Test Carving for Python}
 \def \theSubtitle {Undergraduate Honours Thesis}
 \def \theDegree {Bachelor of Science}
@@ -70,14 +82,22 @@ linkcolor=blue,
 
 % These commands are optional.  The defaults are shown.  You only
 % need to include them if you need a different value
+\ifanonymous
+\institution{Anonymous Institution}
+\else
 \institution{The University Of British Columbia}
+\fi
 
 % If you are at the Okanagan campus, then you should specify these
 % instead.
 \faculty{The Faculty of Science}
 %\institutionaddress{Okanagan}
 % \faculty{The Faculty of Graduate and Postdoctoral Studies}
+\ifanonymous
+\institutionaddress{Anonymous Location}
+\else
 \institutionaddress{Vancouver}
+\fi
 
 % You can issue as many of these as you have...
 % \previousdegree{B.ASc., The University of British Columbia, 2021}
@@ -119,6 +139,11 @@ linkcolor=blue,
 % Used only for sending to reviewers
 % \usepackage{setspace}
 % \onehalfspacing
+
+% Strip author from PDF metadata in the anonymous version
+\ifanonymous
+\hypersetup{pdfauthor={}}
+\fi
 
 \begin{document}
 
@@ -171,13 +196,17 @@ linkcolor=blue,
 
 % These statements generate the rest of the admin pages
 \include{admin_chapters/lay_summary/lay_summary}    %% Mandatory
+\ifanonymous\else
 \include{admin_chapters/preface/preface}            %% Mandatory
+\fi
 \tableofcontents                %% Mandatory
 \listoftables                   %% Mandatory if thesis has tables
 \listoffigures                  %% Mandatory if thesis has figures
 \include{admin_chapters/list_of_abbreviations/list_of_abbreviations}    %% Optional
 \include{admin_chapters/list_of_symbols/list_of_symbols}                %% Optional
+\ifanonymous\else
 \include{admin_chapters/acknowledgements/acknowledgements}              %% Optional
+\fi
 \include{admin_chapters/dedication/dedication} %% Optional
 
 % Switch the numbering to arabic
