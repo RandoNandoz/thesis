@@ -47,7 +47,7 @@ Action-based capture involves saving the instructions that produced $(A, S)$, an
 instructions to re-create it. This resolves many of the challenges of state-based capture discussed in
 section 2.1.1, but is harder to do in practice.
 
-%ExploTest has a limited
+%\toolname{} has a limited
 % version of action-based capture in its
 % argument reconstruction mode.
 
@@ -139,10 +139,10 @@ External state, $S$ and $S'$ are handled in a rules-based manner. Different effe
 maps specific bytecode instructions and C function calls to known side-effect types (e.g., the instruction \verb|STORE GLOBAL| indicates
 global variable rebinding, calls to \verb|list.append| indicate mutation of a global variable).
 
-The handling of function arguments $A$ and function return values $R$ are remarkably similar to ExploTest. Pythoscope instruments
-the bytecode for \verb|CALL_FUNCTION| instructions, and then serializes the function arguments and results, just like ExploTest.
-Pythoscope handles serialization failure more gracefully than ExploTest, however, when serialization of a function argument fails,
-Pythoscope emits a test stub with a TODO comment, allowing the developer to complete the test manually. Like ExploTest, the
+The handling of function arguments $A$ and function return values $R$ are remarkably similar to \toolname{}. Pythoscope instruments
+the bytecode for \verb|CALL_FUNCTION| instructions, and then serializes the function arguments and results, just like \toolname{}.
+Pythoscope handles serialization failure more gracefully than \toolname{}, however, when serialization of a function argument fails,
+Pythoscope emits a test stub with a TODO comment, allowing the developer to complete the test manually. Like \toolname{}, the
 serialization-based approach fails on objects that hold operating system resources such as sockets or file descriptors.
 
 Pythoscope has an action-based oracle generation approach, since it instruments the entire program execution. It records external state
@@ -153,7 +153,7 @@ Pythoscope has been abandoned, its last commit was on 2016-08-23, as of 2026-03-
 
 \subsection{Auger}
 Auger, created by Laffra et al.\ \cite{augerblogspot} is another Python 3 unit test carving tool. It functions more similarly to
-the previous iteration of ExploTest. The tool works by using the \verb|sys.settrace| API, which intercepts every call and return during
+the previous iteration of \toolname{}. The tool works by using the \verb|sys.settrace| API, which intercepts every call and return during
 program execution. It takes note of candidate function-under-tests, and if the function-under-test belongs to a class, it performs
 simple, action based capture by re-constructing the call the \verb|__init__|. All serialization is done via \verb|__repr__|.
 Since \verb|__repr__| does not produce valid Python for many object types (e.g., sockets, file handles), Auger can silently emit
@@ -164,26 +164,26 @@ Auger has been abandoned, its last commit was on 2019-02-21, as of 2026-03-26. I
 % \subsection{Fuzzing Book Carver}
 % \cite{fuzzingbook2023:Carver}
 
-\section{ExploTest Architecture}
+\section{\toolname{} Architecture}
 
 \ifanonymous
-ExploTest is a unit test carving tool, substantially rewritten for this thesis.
+\toolname{} is a unit test carving tool, substantially rewritten for this thesis.
 \else
-ExploTest is a unit test carving tool, originally conceived by Zihao Huang under the supervision of Dr. Caroline Lemieux and substantially rewritten for this thesis. A full attribution appears in the preface.
+\toolname{} is a unit test carving tool, originally conceived by Zihao Huang under the supervision of Dr. Caroline Lemieux and substantially rewritten for this thesis. A full attribution appears in the preface.
 \fi
 
 
-ExploTest can be used in an exploratory manner for exploratory testing or for creating regression test suites
+\toolname{} can be used in an exploratory manner for exploratory testing or for creating regression test suites
 from system test runs.
 As defined by Kaner \cite{kaner2008tutorial}, exploratory testing is an unscripted technique where the software designer verifies the program's
 correctness using their own intuition and domain knowledge to uncover defects and create test oracles. For this thesis, it primarily
 focuses on a tool to create regression test suites.
 
-\subsection{ExploTest Implementation}
-The user of ExploTest marks a carve candidate using the \verb|@explore| annotation.
+\subsection{\toolname{} Implementation}
+The user of \toolname{} marks a carve candidate using the \verb|@explore| annotation.
 
 \subsubsection{Argument building}
-ExploTest performs static and dynamic inspection of the test run, and has many similarities to Pythoscope. Its static pass first builds the
+\toolname{} performs static and dynamic inspection of the test run, and has many similarities to Pythoscope. Its static pass first builds the
 test AST using the \verb|ast| library built into Python.
 
 The static pass collects all the dependencies of the function by analyzing the imports, and then
@@ -198,7 +198,7 @@ the assertion generation phase of the tool begins.
 Assertions are generated using a derivative of AutoAssert by Zamprogno et al. \cite{zamprogno2022dynamic}. We choose AutoAssert for its
 human-in-the-loop factor, since we expect the user to inspect and edit the unit test after generation.
 
-ExploTest only generates assertions on the
+\toolname{} only generates assertions on the
 return value, $R$, not the external state after the function executes, $S'$. This means if the function modifies \verb|self|, for instance,
 the assertion generator is unable to capture that behaviour.
 
@@ -240,21 +240,21 @@ constructed. Objects built through the Factory or Builder pattern can all be rec
 exercise \verb|__init__|, which may set up required external state to the function under test, or enforce invariants.
 
 \subsubsection{Comparison with Pythoscope}
-ExploTest and Pythoscope are independent state-based carving tools for Python, separated by roughly fifteen years and one major language version.
+\toolname{} and Pythoscope are independent state-based carving tools for Python, separated by roughly fifteen years and one major language version.
 Table \ref{tab:pythoscope-explotest} summarizes their differences. The central contrast is one of implementation surface.
 Pythoscope's tracer depends on per-bytecode tracing, an import-hook-driven code rewriter, and \verb|ctypes| value-stack inspection to capture the full
-$f : (A, S) \rightarrow (R, E, S')$ formalism, while ExploTest captures the narrower subset $(A, R, E)$ using a decorator
+$f : (A, S) \rightarrow (R, E, S')$ formalism, while \toolname{} captures the narrower subset $(A, R, E)$ using a decorator
 and a static AST pass. On unserializable arguments,
-Pythoscope degrades to a test stub with a TODO comment; ExploTest terminates.
-Whether ExploTest's simpler design and narrower capture surface meaningfully impacts test quality is a question this thesis addresses empirically.
+Pythoscope degrades to a test stub with a TODO comment; \toolname{} terminates.
+Whether \toolname{}'s simpler design and narrower capture surface meaningfully impacts test quality is a question this thesis addresses empirically.
 
 \begin{table}[h]
   \centering
-  \caption{Comparison of Pythoscope and ExploTest design choices.}
+  \caption{Comparison of Pythoscope and \toolname{} design choices.}
   \label{tab:pythoscope-explotest}
   \begin{tabularx}{\linewidth}{l X X}
     \toprule
-     & \textbf{Pythoscope}                                    & \textbf{ExploTest} \\
+     & \textbf{Pythoscope}                                    & \textbf{\toolname{}} \\
     \midrule
     Formalism coverage
      & $A, S, R, E, S'$

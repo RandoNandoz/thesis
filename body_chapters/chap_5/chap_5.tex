@@ -15,7 +15,7 @@ Pythoscope performs, external state instrumentation still may contribute to the 
 \subsection{Serialization difficulties}
 Serialization presents a pervasive challenge to state-based unit test carving tools. The two previous Python unit test carving
 tools, Pythoscope and Auger are both unable to handle unserializable objects: Pythoscope leaves a \verb|TODO| for the developer
-to handle, while Auger silently fails. Since all the failures of ExploTest come from OS-requested resources (e.g., streams), it
+to handle, while Auger silently fails. Since all the failures of \toolname{} come from OS-requested resources (e.g., streams), it
 may necessitate the usage of action-based carving to resolve this issue in future work.
 
 \subsection{Assertion generation}
@@ -50,10 +50,10 @@ and the $R^2$ readings from RQ3 should be carefully evaluated.
 
 \subsection{Selection bias}
 In RQ1, we looked at the effectiveness of the tool in creating tests that correctly exercise function-under-test behaviour,
-however, for the BugsInPy benchmarks, we already knew the buggy functions, where a naive user who had never used ExploTest
+however, for the BugsInPy benchmarks, we already knew the buggy functions, where a naive user who had never used \toolname{}
 would not know where to place the \verb|@explore| to mark the carve target. Additionally, the evaluator for the bug was the creator,
 and the creator is familiar with which objects in Python may be serializable, and which ones are not. We suggest the reader
-consider the results of RQ1 to be an upper bound on what a skilled user of ExploTest can accomplish, and not what standard users
+consider the results of RQ1 to be an upper bound on what a skilled user of \toolname{} can accomplish, and not what standard users
 without experience with the tool can accomplish.
 
 \subsection{No baseline comparison}
@@ -82,17 +82,17 @@ include a mix of LLM-guided property-based testing, or a more traditional approa
 
 \section{Conclusion}
 
-% Synthesizing all our RQ answers, we find ExploTest is an effective tool for developers to carve unit tests that correctly
+% Synthesizing all our RQ answers, we find \toolname{} is an effective tool for developers to carve unit tests that correctly
 % exercise the function under test, with the caveat that the tool's assertions are often extremely poor. The performance penalty of the
-% tool is low. Additionally, the burden for developer time in using the tool is also low: a proposed process of using ExploTest
-% overlaps with many of the first parts of a systemic debugging process. Performance wise, the benefit of ExploTest carving tests is
+% tool is low. Additionally, the burden for developer time in using the tool is also low: a proposed process of using \toolname{}
+% overlaps with many of the first parts of a systemic debugging process. Performance wise, the benefit of \toolname{} carving tests is
 % seen most with long-running system tests in complex programs like web frameworks.
 
-Synthesizing all our RQ answers, we find ExploTest, and consequently static, unit test carving in Python is a sufficiently
+Synthesizing all our RQ answers, we find \toolname{}, and consequently static, unit test carving in Python is a sufficiently
 effective tool to seed unit test suites with behaviour carved from system tests. It is best used when the system test is already
 expensive, consistent with the formative test factoring work by Saff \cite*{saff2005automatic,saff2004mock}. Investigating cognitive
 and developer performance overhead, we find a proposed usage of the tool overlaps with standard systematic debugging procedure,
-meaning ExploTest can be integrated into existing developer workflows with little friction.
+meaning \toolname{} can be integrated into existing developer workflows with little friction.
 
 The oracle generation problem described by \cite{barr2014oracle} still persists, despite the rich integration test input.
 Therefore, this style of state-based

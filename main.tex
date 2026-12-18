@@ -65,6 +65,13 @@ linkcolor=blue,
 \anonymoustrue
 %================================================
 
+% Name of the tool: replaced with a placeholder in the anonymous version
+\ifanonymous
+\newcommand{\toolname}{AnonTool}
+\else
+\newcommand{\toolname}{ExploTest}
+\fi
+
 %================================================
 % THESE COMMANDS ARE REQUIRED
 \ifanonymous
@@ -169,18 +176,18 @@ linkcolor=blue,
 \begin{abstract}                %% Mandatory -  maximum 350 words
   Unit tests are costly to write. Both the inputs and the oracles take effort, and researchers have built techniques to
   generate them automatically. One such technique, unit test carving, extracts unit tests from system tests.
-  ExploTest, the tool studied in this thesis, carves tests for Python by serializing the arguments and return
+  \toolname{}, the tool studied in this thesis, carves tests for Python by serializing the arguments and return
   values of the code-under-test during a system test run. We ask whether this cheap, state-based approach produces
   tests that catch bugs, and whether carving is worth the cost, in both performance and developer overhead in using the tool.
 
-  We evaluate ExploTest on 22 bugs across 12 popular open-source Python repositories drawn from BugsInPy \cite{widyasari2020bugsinpy} and QuAC \cite{wu2024quac}.
+  We evaluate \toolname{} on 22 bugs across 12 popular open-source Python repositories drawn from BugsInPy \cite{widyasari2020bugsinpy} and QuAC \cite{wu2024quac}.
   Of these 22 bugs, only 2 are exposed by a generated test. This is not primarily a capture failure: the tool correctly exercises the function-under-test
   for 14 of the 22 bugs. The drop-off happens at oracle generation, and this work does not resolve its root cause. Exercise-side failures that do occur
   concentrate on a single cause: unserializable operating-system resources, which our serialization library, dill, cannot capture. Carved unit test suites
   are faster than their system tests in 33\% of cases, with speedup scaling strongly with system test runtime ($R^2 = 0.849, p < 0.001$). Carving
   imposes a $1.43 \times$ geometric-mean overhead on the system-test run itself.
 
-  A proposed usage procedure for ExploTest aligns with five of seven steps in Zeller's TRAFFIC systematic debugging procedure \cite{zeller2009programs},
+  A proposed usage procedure for \toolname{} aligns with five of seven steps in Zeller's TRAFFIC systematic debugging procedure \cite{zeller2009programs},
   suggesting carving integrates with debugging work developers already perform.
   We conclude that state-based carving is viable as a byproduct of debugging, capturing the concrete bug-triggering inputs surfaced during
   bug localization as the skeleton of a unit test, but is not yet a standalone bug-detection tool.
